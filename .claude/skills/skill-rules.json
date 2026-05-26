@@ -1,0 +1,1779 @@
+{
+    "version": "1.0",
+    "description": "Skill activation triggers for Claude Code. Controls when skills automatically suggest or block actions.",
+    "skills": {
+        "skill-developer": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Meta-skill for creating and managing Claude Code skills",
+            "promptTriggers": {
+                "keywords": [
+                    "skill system",
+                    "create skill",
+                    "add skill",
+                    "skill triggers",
+                    "skill rules",
+                    "hook system",
+                    "skill development",
+                    "skill-rules.json"
+                ],
+                "intentPatterns": [
+                    "(how do|how does|explain).*?skill",
+                    "(create|add|modify|build).*?skill",
+                    "skill.*?(work|trigger|activate|system)"
+                ]
+            }
+        },
+        "swiftui-pro": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Comprehensively reviews SwiftUI code for best practices on modern APIs, maintainability, and performance",
+            "promptTriggers": {
+                "keywords": [
+                    "SwiftUI",
+                    "Swift view",
+                    "SwiftUI view",
+                    "SwiftData",
+                    "@Observable",
+                    "@State",
+                    "@Binding",
+                    "@Environment",
+                    "@Query",
+                    "NavigationStack",
+                    "NavigationSplitView",
+                    "VoiceOver",
+                    "accessibility",
+                    "Dynamic Type",
+                    "modifier",
+                    "animation",
+                    "iOS app",
+                    "iOS UI",
+                    "Xcode preview",
+                    "foregroundStyle",
+                    "foregroundColor",
+                    "TabView",
+                    "Tab",
+                    "withAnimation",
+                    "sensoryFeedback",
+                    "haptic",
+                    "containerRelativeFrame",
+                    "visualEffect",
+                    "ImageRenderer",
+                    "scrollIndicators",
+                    "ScrollPosition",
+                    "navigationDestination",
+                    "sheet",
+                    "alert",
+                    "confirmationDialog",
+                    "toolbar",
+                    "searchable",
+                    "UIViewRepresentable",
+                    "@Bindable",
+                    "@Entry"
+                ],
+                "intentPatterns": [
+                    "(create|add|build|make|update|modify|edit|fix).*?(view|screen|page|layout|UI|SwiftUI)",
+                    "(review|check|audit|improve).*?(SwiftUI|Swift|iOS|view|code)",
+                    "(how to|best practice).*?(SwiftUI|view|modifier|animation|navigation)",
+                    "(deprecated|modern|update).*?(API|SwiftUI|modifier)",
+                    "(accessibility|VoiceOver|Dynamic Type).*?(check|fix|add|improve)",
+                    "(refactor|clean up|optimize).*?(view|SwiftUI|Swift)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/*.swift"
+                ],
+                "pathExclusions": [
+                    "**/*Tests.swift",
+                    "**/*Test.swift",
+                    "**/Tests/**/*.swift",
+                    "**/Packages/**/*.swift"
+                ],
+                "contentPatterns": [
+                    "import SwiftUI",
+                    "import SwiftData",
+                    ": View",
+                    "@Observable",
+                    "@State ",
+                    "@Binding ",
+                    "@Environment",
+                    "@Query",
+                    "NavigationStack",
+                    "NavigationSplitView",
+                    "foregroundColor\\(",
+                    "cornerRadius\\(",
+                    "NavigationView"
+                ]
+            }
+        },
+        "swiftui-design-principles": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Design principles for building polished, native-feeling SwiftUI apps and widgets with proper spacing, typography, colors, and WidgetKit implementations",
+            "promptTriggers": {
+                "keywords": [
+                    "design",
+                    "spacing",
+                    "padding",
+                    "typography",
+                    "font size",
+                    "font weight",
+                    "colors",
+                    "semantic colors",
+                    "widget",
+                    "WidgetKit",
+                    "lock screen widget",
+                    "home screen widget",
+                    "Gauge",
+                    "progress ring",
+                    "card design",
+                    "grouped content",
+                    "corner radius",
+                    "divider",
+                    "polished",
+                    "native feeling",
+                    "visual design",
+                    "opacity",
+                    "tint",
+                    "accent color",
+                    "tracking",
+                    "kerning",
+                    "letter spacing",
+                    "base-4 grid",
+                    "base-8 grid",
+                    "grid spacing",
+                    "monospaced",
+                    "font design",
+                    "containerBackground",
+                    "widget family",
+                    "Timeline",
+                    "TimelineProvider",
+                    "SF Symbols",
+                    "Reduce Motion"
+                ],
+                "intentPatterns": [
+                    "(create|build|make|design|style).*?(widget|app|view|UI|screen|layout)",
+                    "(fix|improve|polish).*?(design|spacing|layout|typography|colors|widget)",
+                    "(how to|best practice).*?(spacing|padding|font|color|widget|design)",
+                    "(review|check).*?(design|spacing|typography|visual)",
+                    "(WidgetKit|lock screen|home screen).*?(widget|circular|rectangular|inline)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/*.swift"
+                ],
+                "pathExclusions": [
+                    "**/*Tests.swift",
+                    "**/*Test.swift",
+                    "**/Tests/**/*.swift",
+                    "**/Packages/**/*.swift"
+                ],
+                "contentPatterns": [
+                    "import WidgetKit",
+                    "TimelineProvider",
+                    "TimelineEntry",
+                    "\\.containerBackground",
+                    "\\.gaugeStyle",
+                    "accessoryCircular",
+                    "accessoryRectangular",
+                    "systemSmall",
+                    "systemMedium",
+                    "systemLarge"
+                ]
+            }
+        },
+        "swiftdata-pro": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Writes, reviews, and improves SwiftData code using modern APIs and best practices",
+            "promptTriggers": {
+                "keywords": [
+                    "SwiftData",
+                    "@Model",
+                    "@Query",
+                    "ModelContainer",
+                    "ModelContext",
+                    "FetchDescriptor",
+                    "predicate",
+                    "#Predicate",
+                    "relationship",
+                    "delete rule",
+                    "cascade",
+                    "CloudKit",
+                    "schema",
+                    "migration",
+                    "model class",
+                    "persistent data",
+                    "Core Data",
+                    "@Transient",
+                    "@Attribute",
+                    "@Relationship",
+                    "externalStorage",
+                    "lightweight migration",
+                    "fetchCount",
+                    "autosave",
+                    "isStoredInMemoryOnly",
+                    "SortDescriptor",
+                    "inverse relationship",
+                    "unique constraint"
+                ],
+                "intentPatterns": [
+                    "(create|add|build|define).*?(model|schema|entity|relationship)",
+                    "(fix|debug|review).*?(SwiftData|model|predicate|query|fetch)",
+                    "(how to|best practice).*?(SwiftData|model|predicate|CloudKit|migration)",
+                    "(migrate|convert).*?(Core Data|SwiftData)",
+                    "(query|fetch|filter|sort).*?(data|model|record)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/*.swift"
+                ],
+                "pathExclusions": [
+                    "**/*Tests.swift",
+                    "**/*Test.swift",
+                    "**/Tests/**/*.swift",
+                    "**/Packages/**/*.swift"
+                ],
+                "contentPatterns": [
+                    "import SwiftData",
+                    "@Model",
+                    "@Query",
+                    "ModelContainer",
+                    "ModelContext",
+                    "FetchDescriptor",
+                    "#Predicate",
+                    "@Relationship",
+                    "@Attribute"
+                ]
+            }
+        },
+        "swift-testing-pro": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Writes, reviews, and improves Swift Testing code using modern APIs and best practices",
+            "promptTriggers": {
+                "keywords": [
+                    "Swift Testing",
+                    "@Test",
+                    "@Suite",
+                    "#expect",
+                    "#require",
+                    "test function",
+                    "unit test",
+                    "integration test",
+                    "parameterized test",
+                    "test tag",
+                    "confirmation",
+                    "withKnownIssue",
+                    "XCTest migration",
+                    "exit test",
+                    "Issue.record",
+                    "test trait",
+                    "test scope",
+                    "attachment",
+                    "raw identifier",
+                    "#expect(throws:)",
+                    "parallel test",
+                    "test execution order",
+                    "XCTestCase",
+                    "setUp",
+                    "tearDown",
+                    "import Testing"
+                ],
+                "intentPatterns": [
+                    "(write|create|add).*?(test|tests|test suite|unit test)",
+                    "(review|check|fix|improve).*?(test|tests|test suite)",
+                    "(migrate|convert).*?(XCTest|test|Swift Testing)",
+                    "(how to|best practice).*?(test|testing|Swift Testing|mock)",
+                    "(parameterize|tag|organize).*?(test|tests)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/*Tests.swift",
+                    "**/*Test.swift",
+                    "**/Tests/**/*.swift"
+                ],
+                "contentPatterns": [
+                    "import Testing",
+                    "@Test",
+                    "@Suite",
+                    "#expect",
+                    "#require",
+                    "withKnownIssue",
+                    "confirmation\\("
+                ]
+            }
+        },
+        "swift-concurrency-pro": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Reviews Swift code for concurrency correctness, modern API usage, and common async/await pitfalls",
+            "promptTriggers": {
+                "keywords": [
+                    "concurrency",
+                    "async",
+                    "await",
+                    "actor",
+                    "@MainActor",
+                    "Sendable",
+                    "Task",
+                    "TaskGroup",
+                    "withTaskGroup",
+                    "AsyncStream",
+                    "continuation",
+                    "data race",
+                    "thread safety",
+                    "structured concurrency",
+                    "DispatchQueue",
+                    "GCD",
+                    "strict concurrency",
+                    "isolation",
+                    "nonisolated",
+                    "Task.detached",
+                    "actor reentrancy",
+                    "reentrancy",
+                    "Mutex",
+                    "AsyncSequence",
+                    "completion handler",
+                    "callback",
+                    "cooperative cancellation",
+                    "CancellationError",
+                    "withCheckedContinuation",
+                    "sending",
+                    "global actor",
+                    "default actor isolation",
+                    "@concurrent",
+                    "back-pressure"
+                ],
+                "intentPatterns": [
+                    "(fix|debug|review).*?(concurrency|async|actor|race|thread|Sendable)",
+                    "(create|add|implement).*?(async|actor|task|stream)",
+                    "(how to|best practice).*?(concurrency|async|await|actor|Sendable)",
+                    "(migrate|convert).*?(GCD|DispatchQueue|completion handler|delegate)",
+                    "(strict concurrency|data race|thread safe).*?(error|warning|fix|check)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/*.swift"
+                ],
+                "pathExclusions": [
+                    "**/Packages/**/*.swift"
+                ],
+                "contentPatterns": [
+                    "async ",
+                    "await ",
+                    "actor ",
+                    "@MainActor",
+                    "Sendable",
+                    "Task \\{",
+                    "Task\\.detached",
+                    "withTaskGroup",
+                    "withThrowingTaskGroup",
+                    "AsyncStream",
+                    "withCheckedContinuation",
+                    "withCheckedThrowingContinuation",
+                    "DispatchQueue"
+                ]
+            }
+        },
+        "ios-accessibility": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Expert guidance on iOS accessibility best practices including VoiceOver, Dynamic Type, Switch Control, Voice Control, and inclusive design",
+            "promptTriggers": {
+                "keywords": [
+                    "accessibility",
+                    "VoiceOver",
+                    "Dynamic Type",
+                    "accessibilityLabel",
+                    "accessibilityTraits",
+                    "accessibilityHint",
+                    "accessibilityValue",
+                    "assistive technology",
+                    "Switch Control",
+                    "Voice Control",
+                    "Full Keyboard Access",
+                    "inclusive design",
+                    "a11y",
+                    "screen reader",
+                    "Reduce Motion",
+                    "Large Content Viewer",
+                    "accessibility audit",
+                    "AccessibilityFocusState",
+                    "accessibilityRotor",
+                    "accessibilityElement",
+                    "accessibilityAction",
+                    "accessibilityShowsLargeContentViewer",
+                    "Accessibility Inspector",
+                    "color contrast",
+                    "keyboard navigation",
+                    "focus management",
+                    "accessibilityHeading",
+                    "accessibilityInputLabels",
+                    "accessibilityAddTraits"
+                ],
+                "intentPatterns": [
+                    "(add|fix|improve|check|review|audit).*?(accessibility|VoiceOver|Dynamic Type|a11y)",
+                    "(how to|best practice).*?(accessibility|VoiceOver|Dynamic Type|assistive|inclusive)",
+                    "(label|trait|hint|value).*?(accessibility|VoiceOver)",
+                    "(test|verify).*?(accessibility|VoiceOver|Switch Control|Voice Control)",
+                    "(support|implement).*?(Dynamic Type|VoiceOver|accessibility)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/*.swift"
+                ],
+                "pathExclusions": [
+                    "**/Packages/**/*.swift"
+                ],
+                "contentPatterns": [
+                    "\\.accessibilityLabel",
+                    "\\.accessibilityTraits",
+                    "\\.accessibilityHint",
+                    "\\.accessibilityValue",
+                    "\\.accessibilityHidden",
+                    "\\.accessibilityElement",
+                    "\\.accessibilityAction",
+                    "\\.accessibilityRepresentation",
+                    "AccessibilityFocusState",
+                    "\\.accessibilityRotor"
+                ]
+            }
+        },
+        "swift-api-design-guidelines-skill": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Write, review, or improve Swift APIs using Swift API Design Guidelines for naming, argument labels, documentation comments, terminology, and general conventions",
+            "promptTriggers": {
+                "keywords": [
+                    "API design",
+                    "naming convention",
+                    "argument label",
+                    "parameter name",
+                    "documentation comment",
+                    "doc comment",
+                    "Swift naming",
+                    "mutating pair",
+                    "factory method",
+                    "call site",
+                    "use site",
+                    "API clarity",
+                    "API fluency",
+                    "public API",
+                    "API surface",
+                    "method family",
+                    "computed property complexity",
+                    "side-effect",
+                    "Boolean query",
+                    "overload ambiguity",
+                    "abbreviation",
+                    "acronym casing",
+                    "prepositional phrase",
+                    "conversion initializer",
+                    "symbol markup",
+                    "default argument",
+                    "tuple member",
+                    "closure parameter"
+                ],
+                "intentPatterns": [
+                    "(name|rename|label).*?(method|function|property|parameter|argument|API)",
+                    "(review|check|improve|fix).*?(naming|API|interface|declaration|label)",
+                    "(design|create|define).*?(API|interface|protocol|public method)",
+                    "(how to|best practice).*?(name|label|document|API design)",
+                    "(refactor|clean up).*?(API|interface|naming|signature)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/*.swift"
+                ],
+                "pathExclusions": [
+                    "**/Packages/**/*.swift"
+                ],
+                "contentPatterns": [
+                    "public func ",
+                    "public var ",
+                    "public protocol ",
+                    "public struct ",
+                    "public class ",
+                    "public enum ",
+                    "/// "
+                ]
+            }
+        },
+        "ios-test-writer": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "iOS testing methodology, conventions, and test planning for Swift Testing and XCTest",
+            "promptTriggers": {
+                "keywords": [
+                    "test plan",
+                    "test case",
+                    "test cases",
+                    "SVIBE",
+                    "test methodology",
+                    "testing strategy",
+                    "test coverage",
+                    "test pyramid",
+                    "mock repository",
+                    "test data builder",
+                    "fixture",
+                    "test failure",
+                    "regression test",
+                    "definition of done",
+                    "edge case",
+                    "boundary test",
+                    "flaky test",
+                    "mock",
+                    "stub",
+                    "fake",
+                    "dependency injection",
+                    "in-memory SwiftData",
+                    "risk-based coverage",
+                    "characterization test",
+                    "behavior test",
+                    "state assertion"
+                ],
+                "intentPatterns": [
+                    "(plan|identify|list).*?(test|tests|test cases)",
+                    "(write|create|add).*?(test plan|test cases|test strategy)",
+                    "(what|which|how many).*?(test|tests).*?(need|should|write)",
+                    "(review|check|improve).*?(test coverage|test plan|testing)",
+                    "(fix|address|handle).*?(test failure|failing test|broken test)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/*Tests.swift",
+                    "**/*Test.swift",
+                    "**/Tests/**/*.swift",
+                    "**/Mocks/**/*.swift"
+                ],
+                "contentPatterns": [
+                    "import Testing",
+                    "@Test",
+                    "@Suite",
+                    "#expect",
+                    "#require",
+                    "MockTodoRepository",
+                    "MockCategoryRepository",
+                    "XCTestCase"
+                ]
+            }
+        },
+        "using-tuist-generated-projects": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Guides day-to-day work in Tuist-generated Xcode workspaces, including generation, build and test commands, and buildable folders",
+            "promptTriggers": {
+                "keywords": [
+                    "Tuist",
+                    "tuist generate",
+                    "tuist install",
+                    "tuist test",
+                    "xcworkspace",
+                    "buildable folders",
+                    "buildableFolders",
+                    "PackageSettings",
+                    "target tags",
+                    "Project.swift",
+                    "Workspace.swift",
+                    "ProjectDescription",
+                    "manifest",
+                    "xcodebuild build",
+                    "xcodebuild test",
+                    "--only-testing",
+                    "--no-open",
+                    "dependency graph",
+                    "product types",
+                    "static framework",
+                    "dynamic framework",
+                    "build configurations",
+                    "regenerate",
+                    "module structure",
+                    "modular architecture",
+                    "feature module"
+                ],
+                "intentPatterns": [
+                    "(generate|build|test|run).*?(tuist|workspace|xcworkspace|scheme)",
+                    "(add|create|configure|define).*?(target|scheme|module|manifest|dependency)",
+                    "(fix|debug|troubleshoot).*?(tuist|generation|workspace|manifest|build configuration)",
+                    "(how to|best practice).*?(tuist|workspace|buildable folder|modular|module)",
+                    "(add|remove|move).*?(file|source|target|module).*?(project|workspace)",
+                    "(run|execute).*?(xcodebuild|test|build).*?(workspace|scheme)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/Project.swift",
+                    "**/Workspace.swift",
+                    "**/Tuist/**/*.swift",
+                    "**/*.xcworkspace/**"
+                ],
+                "contentPatterns": [
+                    "import ProjectDescription",
+                    "buildableFolders",
+                    "PackageSettings",
+                    "Target\\(",
+                    "Workspace\\("
+                ]
+            }
+        },
+        "firebase-basics": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Core principles and workflow of using Firebase with AI agents — project setup, CLI, initialization, and configuration",
+            "promptTriggers": {
+                "keywords": [
+                    "Firebase",
+                    "firebase project",
+                    "firebase init",
+                    "firebase CLI",
+                    "firebase-tools",
+                    "firebase.json",
+                    ".firebaserc",
+                    "Firebase setup",
+                    "Firebase configuration",
+                    "Firebase deploy",
+                    "Firebase hosting",
+                    "Cloud Functions"
+                ],
+                "intentPatterns": [
+                    "(setup|create|initialize|init|configure).*?(firebase|firebase project)",
+                    "(deploy|host).*?(firebase|cloud functions)",
+                    "(how to|best practice).*?(firebase|firebase CLI|firebase project)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/firebase.json",
+                    "**/.firebaserc",
+                    "**/firestore.rules",
+                    "**/functions/**"
+                ],
+                "contentPatterns": [
+                    "firebase",
+                    "initializeApp",
+                    "getFirestore",
+                    "getFunctions"
+                ]
+            }
+        },
+        "firebase-auth-basics": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Firebase Authentication setup, identity providers, user management, and auth-based security rules",
+            "promptTriggers": {
+                "keywords": [
+                    "Firebase Auth",
+                    "Firebase Authentication",
+                    "sign-in",
+                    "sign in",
+                    "login",
+                    "user authentication",
+                    "email password auth",
+                    "Google Sign In",
+                    "social login",
+                    "anonymous auth",
+                    "phone authentication",
+                    "identity provider",
+                    "auth rules",
+                    "request.auth",
+                    "ID token",
+                    "refresh token",
+                    "JWT",
+                    "user uid",
+                    "auth provider",
+                    "custom authentication",
+                    "federated login"
+                ],
+                "intentPatterns": [
+                    "(setup|add|implement|configure).*?(authentication|auth|sign-in|login|user management)",
+                    "(secure|protect|restrict).*?(data|access|route).*?(auth|user|login)",
+                    "(how to|best practice).*?(auth|authentication|sign-in|login|user|token)",
+                    "(add|enable).*?(Google|Facebook|Apple|GitHub|phone|email).*?(sign-in|login|auth)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/auth/**",
+                    "**/firestore.rules",
+                    "**/storage.rules"
+                ],
+                "contentPatterns": [
+                    "getAuth",
+                    "signInWith",
+                    "createUserWith",
+                    "onAuthStateChanged",
+                    "request\\.auth",
+                    "currentUser",
+                    "GoogleAuthProvider",
+                    "EmailAuthProvider"
+                ]
+            }
+        },
+        "firebase-ai-logic": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Firebase AI Logic (Gemini API) integration — text generation, multimodal inference, chat, streaming, structured output, and on-device AI",
+            "promptTriggers": {
+                "keywords": [
+                    "Gemini",
+                    "Gemini API",
+                    "Firebase AI",
+                    "Firebase AI Logic",
+                    "generateContent",
+                    "generateContentStream",
+                    "startChat",
+                    "multimodal",
+                    "image generation",
+                    "Imagen",
+                    "Vertex AI",
+                    "Gemini Nano",
+                    "on-device AI",
+                    "hybrid inference",
+                    "search grounding",
+                    "structured output",
+                    "App Check",
+                    "Remote Config",
+                    "AI chat",
+                    "streaming response",
+                    "text generation"
+                ],
+                "intentPatterns": [
+                    "(add|integrate|implement|setup).*?(AI|Gemini|chat|image generation|text generation)",
+                    "(generate|analyze|caption).*?(text|image|audio|video|content)",
+                    "(how to|best practice).*?(Gemini|AI|multimodal|chat|streaming)",
+                    "(secure|protect).*?(AI|Gemini|endpoint).*?(App Check)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/ai/**",
+                    "**/gemini/**"
+                ],
+                "contentPatterns": [
+                    "generateContent",
+                    "generateContentStream",
+                    "startChat",
+                    "getGenerativeModel",
+                    "gemini-flash",
+                    "firebase/ai"
+                ]
+            }
+        },
+        "firebase-firestore-standard": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Cloud Firestore Standard Edition — provisioning, security rules, SDK usage, queries, and indexes",
+            "promptTriggers": {
+                "keywords": [
+                    "Firestore",
+                    "Cloud Firestore",
+                    "Firestore Standard",
+                    "Firestore rules",
+                    "security rules",
+                    "Firestore SDK",
+                    "Firestore query",
+                    "Firestore index",
+                    "collection",
+                    "document",
+                    "subcollection",
+                    "Firestore provisioning",
+                    "NoSQL",
+                    "real-time updates",
+                    "Firestore setup",
+                    "onSnapshot",
+                    "getDocs",
+                    "setDoc",
+                    "addDoc",
+                    "updateDoc",
+                    "deleteDoc",
+                    "where clause",
+                    "orderBy",
+                    "composite index"
+                ],
+                "intentPatterns": [
+                    "(setup|create|provision|configure).*?(Firestore|database|collection)",
+                    "(write|read|query|fetch|update|delete).*?(Firestore|document|collection|data)",
+                    "(secure|protect|restrict).*?(Firestore|database|collection|document)",
+                    "(how to|best practice).*?(Firestore|database|query|index|security rules)",
+                    "(add|create|define).*?(security rules|index|composite index)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/firestore.rules",
+                    "**/firestore.indexes.json"
+                ],
+                "contentPatterns": [
+                    "getFirestore",
+                    "collection\\(",
+                    "doc\\(",
+                    "getDocs",
+                    "setDoc",
+                    "addDoc",
+                    "onSnapshot",
+                    "match /databases/"
+                ]
+            }
+        },
+        "fastlane-expert": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Fastlane automation — build, test, deploy iOS apps, TestFlight, App Store Connect, code signing with match",
+            "promptTriggers": {
+                "keywords": [
+                    "fastlane",
+                    "Fastfile",
+                    "Appfile",
+                    "Matchfile",
+                    "TestFlight",
+                    "App Store Connect",
+                    "upload_to_testflight",
+                    "upload_to_app_store",
+                    "match",
+                    "code signing",
+                    "provisioning profile",
+                    "beta build",
+                    "release build",
+                    "lane",
+                    "gym",
+                    "pilot",
+                    "deliver",
+                    "snapshot",
+                    "scan",
+                    "build_app",
+                    "run_tests",
+                    "increment_build_number",
+                    "capture_screenshots",
+                    "CI/CD",
+                    "GitHub Actions",
+                    "app distribution",
+                    "bundle exec fastlane"
+                ],
+                "intentPatterns": [
+                    "(setup|create|configure|add).*?(fastlane|lane|CI|CD|pipeline|deployment)",
+                    "(deploy|upload|distribute|release|submit).*?(TestFlight|App Store|beta|production|app)",
+                    "(automate|build|test).*?(iOS|app|scheme).*?(fastlane|CI)",
+                    "(how to|best practice).*?(fastlane|TestFlight|code signing|match|deploy)",
+                    "(fix|debug|troubleshoot).*?(fastlane|lane|signing|provisioning|build)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/Fastfile",
+                    "**/Appfile",
+                    "**/Matchfile",
+                    "**/Gymfile",
+                    "**/Scanfile",
+                    "**/Deliverfile",
+                    "**/Pluginfile",
+                    "**/fastlane/**"
+                ],
+                "contentPatterns": [
+                    "default_platform\\(:ios\\)",
+                    "lane :",
+                    "build_app",
+                    "upload_to_testflight",
+                    "upload_to_app_store",
+                    "match\\(",
+                    "run_tests"
+                ]
+            }
+        },
+        "gh-cli": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "GitHub CLI (gh) comprehensive reference for repositories, issues, pull requests, Actions, projects, releases, and all GitHub operations",
+            "promptTriggers": {
+                "keywords": [
+                    "gh",
+                    "gh pr",
+                    "gh issue",
+                    "gh repo",
+                    "gh release",
+                    "gh run",
+                    "gh workflow",
+                    "gh api",
+                    "gh auth",
+                    "gh codespace",
+                    "gh gist",
+                    "gh project",
+                    "gh extension",
+                    "GitHub CLI",
+                    "pull request",
+                    "GitHub Actions",
+                    "GitHub release",
+                    "gh label",
+                    "gh secret",
+                    "gh variable",
+                    "gh cache",
+                    "gh attestation"
+                ],
+                "intentPatterns": [
+                    "(create|open|close|merge|review|list|view).*?(PR|pull request|issue|release|gist)",
+                    "(run|trigger|watch|list|view).*?(workflow|action|check|run)",
+                    "(clone|fork|create|delete|view).*?(repo|repository)",
+                    "(how to|best practice).*?(gh|GitHub CLI|pull request|issue|release)",
+                    "(check|view|inspect).*?(CI|checks|status|Actions)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/.github/workflows/*.yml",
+                    "**/.github/workflows/*.yaml",
+                    "**/.github/**"
+                ],
+                "contentPatterns": [
+                    "gh pr ",
+                    "gh issue ",
+                    "gh repo ",
+                    "gh run ",
+                    "gh workflow "
+                ]
+            }
+        },
+        "ios-debugger-agent": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Build, run, launch, and debug iOS apps on a booted simulator using XcodeBuildMCP tools",
+            "promptTriggers": {
+                "keywords": [
+                    "run the app",
+                    "launch the app",
+                    "build and run",
+                    "simulator",
+                    "booted simulator",
+                    "XcodeBuildMCP",
+                    "describe UI",
+                    "screenshot",
+                    "simulator log",
+                    "console output",
+                    "tap button",
+                    "debug on simulator",
+                    "runtime behavior",
+                    "inspect UI",
+                    "on-screen state",
+                    "UI interaction",
+                    "capture logs",
+                    "app crash",
+                    "simulator gesture"
+                ],
+                "intentPatterns": [
+                    "(run|launch|start|build and run).*?(app|project|scheme|simulator)",
+                    "(tap|click|interact|type|swipe|scroll).*?(button|field|element|UI|screen)",
+                    "(inspect|describe|view|check).*?(UI|screen|state|element|layout)",
+                    "(capture|view|check|read).*?(log|console|output|crash)",
+                    "(screenshot|capture|snap).*?(simulator|screen|app|UI)",
+                    "(debug|diagnose|troubleshoot).*?(runtime|behavior|crash|UI|app)"
+                ]
+            }
+        },
+        "ios-hig": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Apple Human Interface Guidelines for iOS — touch targets, Dynamic Type, dark mode, accessibility, animation/haptics, and permissions",
+            "promptTriggers": {
+                "keywords": [
+                    "Human Interface Guidelines",
+                    "HIG",
+                    "touch target",
+                    "44 point",
+                    "44x44",
+                    "dark mode",
+                    "light mode",
+                    "color contrast",
+                    "permission request",
+                    "permission dialog",
+                    "haptic feedback",
+                    "sensory feedback",
+                    "motion sickness",
+                    "Reduce Motion",
+                    "empty state",
+                    "onboarding",
+                    "system component",
+                    "platform convention",
+                    "native feeling",
+                    "SF Symbols",
+                    "navigation pattern",
+                    "tab bar",
+                    "modal",
+                    "alert dialog",
+                    "action sheet",
+                    "loading state",
+                    "error state",
+                    "placeholder text"
+                ],
+                "intentPatterns": [
+                    "(design|create|build|review).*?(interface|UI|screen|view|layout).*?(iOS|native|Apple)",
+                    "(follow|comply|check|review).*?(HIG|Human Interface|Apple guidelines|design guidelines)",
+                    "(add|implement|handle).*?(dark mode|Dynamic Type|haptic|animation|permission)",
+                    "(how to|best practice).*?(touch target|color contrast|dark mode|permission|haptic|modal)",
+                    "(fix|improve).*?(accessibility|touch target|contrast|animation|feedback)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/*.swift"
+                ],
+                "pathExclusions": [
+                    "**/*Tests.swift",
+                    "**/Tests/**/*.swift",
+                    "**/Packages/**/*.swift"
+                ],
+                "contentPatterns": [
+                    "\\.sensoryFeedback",
+                    "UIFeedbackGenerator",
+                    "\\.preferredColorScheme",
+                    "colorScheme",
+                    "\\.frame\\(.*?44",
+                    "NSFaceIDUsageDescription",
+                    "\\.alert\\(",
+                    "\\.confirmationDialog"
+                ]
+            }
+        },
+        "ios-security": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "iOS security — Keychain Services, CryptoKit, biometric auth (Face ID/Touch ID), Secure Enclave, ATS, certificate pinning, data protection, and privacy manifests",
+            "promptTriggers": {
+                "keywords": [
+                    "Keychain",
+                    "SecItem",
+                    "kSecClass",
+                    "kSecAttrAccessible",
+                    "CryptoKit",
+                    "AES",
+                    "encryption",
+                    "decryption",
+                    "SymmetricKey",
+                    "SHA256",
+                    "HMAC",
+                    "Secure Enclave",
+                    "Face ID",
+                    "Touch ID",
+                    "biometric",
+                    "LAContext",
+                    "LocalAuthentication",
+                    "App Transport Security",
+                    "ATS",
+                    "certificate pinning",
+                    "TLS",
+                    "HTTPS",
+                    "NSAllowsArbitraryLoads",
+                    "data protection",
+                    "PrivacyInfo.xcprivacy",
+                    "privacy manifest",
+                    "SecAccessControl",
+                    "jailbreak detection",
+                    "secure storage",
+                    "API key storage",
+                    "token storage",
+                    "credential storage",
+                    "NSFaceIDUsageDescription"
+                ],
+                "intentPatterns": [
+                    "(store|save|persist).*?(secret|token|password|credential|API key|sensitive)",
+                    "(encrypt|decrypt|hash|sign).*?(data|file|message|key)",
+                    "(add|implement|setup).*?(biometric|Face ID|Touch ID|Keychain|encryption|security)",
+                    "(secure|protect|harden).*?(app|data|storage|network|API|connection)",
+                    "(how to|best practice).*?(Keychain|CryptoKit|biometric|ATS|certificate|security|privacy)",
+                    "(review|audit|check).*?(security|privacy|ATS|Keychain|encryption)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/*.swift",
+                    "**/PrivacyInfo.xcprivacy"
+                ],
+                "pathExclusions": [
+                    "**/Packages/**/*.swift"
+                ],
+                "contentPatterns": [
+                    "import CryptoKit",
+                    "import LocalAuthentication",
+                    "SecItemAdd",
+                    "SecItemCopyMatching",
+                    "SecItemUpdate",
+                    "SecItemDelete",
+                    "kSecClass",
+                    "kSecAttrAccessible",
+                    "LAContext",
+                    "SecureEnclave",
+                    "AES\\.GCM",
+                    "SymmetricKey",
+                    "SecAccessControl"
+                ]
+            }
+        },
+        "swift-concurrency-6-2": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Swift 6.2 Approachable Concurrency — single-threaded by default, @concurrent for background offloading, isolated conformances, MainActor default inference",
+            "promptTriggers": {
+                "keywords": [
+                    "Swift 6.2",
+                    "Approachable Concurrency",
+                    "@concurrent",
+                    "isolated conformance",
+                    "MainActor default",
+                    "MainActor inference",
+                    "default actor isolation",
+                    "nonisolated",
+                    "NonisolatedNonsendingByDefault",
+                    "SE-0466",
+                    "SE-0461",
+                    "single-threaded by default",
+                    "data race safety",
+                    "Swift 6 migration",
+                    "Xcode 26 concurrency",
+                    "background offloading",
+                    "implicit offloading",
+                    "concurrency migration"
+                ],
+                "intentPatterns": [
+                    "(migrate|upgrade|update|adopt).*?(Swift 6\\.2|Approachable Concurrency|concurrency model)",
+                    "(fix|resolve|debug).*?(data race|concurrency|isolation|Sendable).*?(Swift 6\\.2|compiler error)",
+                    "(how to|best practice|when to).*?(@concurrent|isolated conformance|MainActor default|Swift 6\\.2)",
+                    "(enable|configure).*?(Approachable Concurrency|MainActor inference|default isolation)",
+                    "(offload|background).*?(CPU|work|computation|processing).*?(@concurrent)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/*.swift"
+                ],
+                "pathExclusions": [
+                    "**/Packages/**/*.swift"
+                ],
+                "contentPatterns": [
+                    "@concurrent",
+                    "@MainActor Exportable",
+                    "@MainActor.*?conformance",
+                    "NonisolatedNonsendingByDefault"
+                ]
+            }
+        },
+        "swiftui-liquid-glass": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "iOS 26+ Liquid Glass API — glassEffect modifier, GlassEffectContainer, glass button styles, morphing transitions with glassEffectID",
+            "promptTriggers": {
+                "keywords": [
+                    "Liquid Glass",
+                    "liquid glass",
+                    "glassEffect",
+                    "GlassEffectContainer",
+                    "glass button",
+                    "glassProminent",
+                    "glassEffectID",
+                    "glass style",
+                    "glass material",
+                    "frosted glass",
+                    "glass UI",
+                    "iOS 26 glass",
+                    "morphing transition",
+                    "glass tint",
+                    "glass interactive",
+                    ".glass",
+                    "buttonStyle(.glass)"
+                ],
+                "intentPatterns": [
+                    "(add|implement|use|adopt|apply).*?(Liquid Glass|glass effect|glass style|glass UI)",
+                    "(refactor|update|convert|migrate).*?(Liquid Glass|glass effect|glass|iOS 26)",
+                    "(review|check|improve).*?(Liquid Glass|glass effect|glass usage)",
+                    "(how to|best practice).*?(Liquid Glass|glass effect|GlassEffectContainer|glass button)",
+                    "(create|build|design).*?(glass|frosted|translucent).*?(surface|card|button|chip|bar)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/*.swift"
+                ],
+                "pathExclusions": [
+                    "**/*Tests.swift",
+                    "**/Tests/**/*.swift",
+                    "**/Packages/**/*.swift"
+                ],
+                "contentPatterns": [
+                    "\\.glassEffect",
+                    "GlassEffectContainer",
+                    "\\.glassProminent",
+                    "glassEffectID",
+                    "buttonStyle\\(\\.glass"
+                ]
+            }
+        },
+        "error-tracking": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Sentry error tracking and performance monitoring patterns",
+            "promptTriggers": {
+                "keywords": [
+                    "error handling",
+                    "exception",
+                    "sentry",
+                    "error tracking",
+                    "captureException",
+                    "monitoring",
+                    "performance tracking"
+                ],
+                "intentPatterns": [
+                    "(add|create|implement|setup).*?(error handling|sentry|error tracking)",
+                    "(fix|handle|catch).*?(error|exception)",
+                    "(how to|best practice).*?(error|sentry|monitoring)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/instrument.ts",
+                    "**/sentry*.ts",
+                    "**/*Controller.ts",
+                    "**/*Service.ts"
+                ],
+                "contentPatterns": [
+                    "@sentry",
+                    "Sentry\\.",
+                    "captureException",
+                    "captureMessage"
+                ]
+            }
+        },
+        "arkit-visionos-developer": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Build and debug ARKit features for visionOS — ARKitSession setup, authorization, data providers (world tracking, plane detection, scene reconstruction, hand tracking), anchor processing, and RealityKit integration",
+            "promptTriggers": {
+                "keywords": [
+                    "ARKit",
+                    "ARKitSession",
+                    "WorldTrackingProvider",
+                    "HandTrackingProvider",
+                    "PlaneDetectionProvider",
+                    "SceneReconstructionProvider",
+                    "ImageTrackingProvider",
+                    "anchorUpdates",
+                    "data provider",
+                    "world tracking",
+                    "hand tracking",
+                    "plane detection",
+                    "scene reconstruction",
+                    "spatial data",
+                    "anchor processing",
+                    "NSWorldSensingUsageDescription",
+                    "NSHandsTrackingUsageDescription",
+                    "requestAuthorization",
+                    "queryAuthorization",
+                    "immersive space",
+                    "ARKit visionOS"
+                ],
+                "intentPatterns": [
+                    "(setup|create|implement|configure).*?(ARKit|ARKitSession|world tracking|hand tracking|plane detection)",
+                    "(track|detect|scan).*?(world|hand|plane|surface|scene|image|anchor)",
+                    "(how to|best practice).*?(ARKit|ARKitSession|data provider|anchor|tracking|authorization)",
+                    "(fix|debug|troubleshoot).*?(ARKit|tracking|anchor|provider|session|authorization)",
+                    "(start|stop|run|manage).*?(ARKitSession|session|provider|tracking)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/*.swift"
+                ],
+                "pathExclusions": [
+                    "**/Packages/**/*.swift"
+                ],
+                "contentPatterns": [
+                    "import ARKit",
+                    "ARKitSession",
+                    "WorldTrackingProvider",
+                    "HandTrackingProvider",
+                    "PlaneDetectionProvider",
+                    "SceneReconstructionProvider",
+                    "ImageTrackingProvider",
+                    "anchorUpdates",
+                    "requestAuthorization\\(",
+                    "queryAuthorization\\("
+                ]
+            }
+        },
+        "axiom-realitykit": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "RealityKit development guide — ECS architecture, SwiftUI integration, RealityView, AR anchors, materials, physics, interaction, multiplayer, and performance",
+            "promptTriggers": {
+                "keywords": [
+                    "RealityKit",
+                    "Entity",
+                    "Component",
+                    "System",
+                    "ECS",
+                    "Entity Component System",
+                    "RealityView",
+                    "Model3D",
+                    "ModelEntity",
+                    "AnchorEntity",
+                    "MeshResource",
+                    "ModelComponent",
+                    "CollisionComponent",
+                    "PhysicsBodyComponent",
+                    "InputTargetComponent",
+                    "HoverEffectComponent",
+                    "3D content",
+                    "spatial computing",
+                    "AR experience",
+                    "scene graph",
+                    "SceneKit migration",
+                    "multiplayer AR",
+                    "shared experience"
+                ],
+                "intentPatterns": [
+                    "(build|create|add|implement).*?(3D|AR|spatial|RealityKit|entity|scene|immersive)",
+                    "(setup|configure|create).*?(RealityView|entity|component|system|mesh|material|physics)",
+                    "(how to|best practice).*?(RealityKit|ECS|entity|component|system|3D|spatial)",
+                    "(migrate|convert).*?(SceneKit|RealityKit|3D)",
+                    "(optimize|improve|performance).*?(RealityKit|3D|rendering|entity|scene)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/*.swift"
+                ],
+                "pathExclusions": [
+                    "**/Packages/**/*.swift"
+                ],
+                "contentPatterns": [
+                    "import RealityKit",
+                    "RealityView",
+                    "ModelEntity",
+                    "AnchorEntity",
+                    "ModelComponent",
+                    "CollisionComponent",
+                    "PhysicsBodyComponent",
+                    "InputTargetComponent",
+                    "HoverEffectComponent",
+                    "MeshResource",
+                    "Entity\\("
+                ]
+            }
+        },
+        "axiom-realitykit-diag": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "RealityKit diagnostics — entity not visible, anchors not tracking, gestures not responding, performance drops, materials wrong, multiplayer sync failures",
+            "promptTriggers": {
+                "keywords": [
+                    "entity not visible",
+                    "entity invisible",
+                    "anchor not tracking",
+                    "gesture not responding",
+                    "tap not working",
+                    "RealityKit performance",
+                    "frame rate drop",
+                    "material looks wrong",
+                    "multiplayer sync",
+                    "collision not working",
+                    "physics not working",
+                    "RealityKit debug",
+                    "showStatistics",
+                    "showPhysics",
+                    "entity disappearing",
+                    "3D not rendering",
+                    "model not loading",
+                    "RealityKit issue",
+                    "RealityKit problem",
+                    "RealityKit bug"
+                ],
+                "intentPatterns": [
+                    "(fix|debug|troubleshoot|diagnose).*?(RealityKit|entity|anchor|gesture|collision|physics|material|3D)",
+                    "(why|not).*?(visible|showing|rendering|tracking|responding|working|loading).*?(entity|model|anchor|gesture|tap)",
+                    "(entity|model|anchor|3D|mesh).*?(not|missing|invisible|disappear|wrong|broken|failing)",
+                    "(performance|frame rate|fps|stutter|lag|slow).*?(RealityKit|3D|scene|entity)",
+                    "(material|texture|color).*?(wrong|dark|bright|incorrect|missing)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/*.swift"
+                ],
+                "pathExclusions": [
+                    "**/Packages/**/*.swift"
+                ],
+                "contentPatterns": [
+                    "import RealityKit",
+                    "debugOptions",
+                    "showStatistics",
+                    "showPhysics",
+                    "showAnchorOrigins"
+                ]
+            }
+        },
+        "axiom-realitykit-ref": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "medium",
+            "description": "RealityKit API reference — Entity, Component, System, RealityView, Model3D, anchor types, material system, physics, collision, animation, audio, accessibility",
+            "promptTriggers": {
+                "keywords": [
+                    "RealityKit API",
+                    "Entity API",
+                    "Component API",
+                    "RealityKit reference",
+                    "TransformComponent",
+                    "SimpleMaterial",
+                    "PhysicallyBasedMaterial",
+                    "UnlitMaterial",
+                    "ShaderGraphMaterial",
+                    "AnimationResource",
+                    "SpatialAudioComponent",
+                    "AmbientAudioComponent",
+                    "AccessibilityComponent",
+                    "PortalComponent",
+                    "ParticleEmitterComponent",
+                    "WorldAnchor",
+                    "PlaneAnchor",
+                    "ImageAnchor",
+                    "MeshAnchor",
+                    "RealityKit properties",
+                    "entity methods"
+                ],
+                "intentPatterns": [
+                    "(look up|find|check|what is).*?(RealityKit|entity|component|anchor|material|API|property|method)",
+                    "(reference|documentation|signature).*?(RealityKit|entity|component|system|material)",
+                    "(which|what|list).*?(component|anchor|material|animation).*?(available|types|options)",
+                    "(how to use|parameters|properties).*?(Entity|Component|Material|Anchor|Animation|Physics)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/*.swift"
+                ],
+                "pathExclusions": [
+                    "**/Packages/**/*.swift"
+                ],
+                "contentPatterns": [
+                    "import RealityKit",
+                    "TransformComponent",
+                    "SimpleMaterial",
+                    "PhysicallyBasedMaterial",
+                    "UnlitMaterial",
+                    "ShaderGraphMaterial",
+                    "AnimationResource",
+                    "SpatialAudioComponent",
+                    "AccessibilityComponent",
+                    "ParticleEmitterComponent"
+                ]
+            }
+        },
+        "realitykit-ar": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Build AR experiences on iOS with RealityKit and ARKit — RealityView, entity management, raycasting, scene understanding, and gesture-based interactions",
+            "promptTriggers": {
+                "keywords": [
+                    "AR iOS",
+                    "augmented reality",
+                    "RealityView camera",
+                    "RealityViewCameraContent",
+                    "ARWorldTrackingConfiguration",
+                    "raycasting",
+                    "raycast",
+                    "object placement",
+                    "AR placement",
+                    "AR gesture",
+                    "scene understanding",
+                    "mesh classification",
+                    "AR anchor",
+                    "image tracking",
+                    "face tracking",
+                    "body tracking",
+                    "AR camera",
+                    "NSCameraUsageDescription",
+                    "A9 chip",
+                    "AR device check"
+                ],
+                "intentPatterns": [
+                    "(build|create|add|implement).*?(AR|augmented reality).*?(iOS|experience|app|feature)",
+                    "(place|position|anchor).*?(object|entity|model).*?(AR|real world|surface|plane)",
+                    "(raycast|hit test|tap to place).*?(object|entity|surface)",
+                    "(how to|best practice).*?(AR|augmented reality|raycasting|object placement|scene understanding)",
+                    "(setup|configure).*?(AR|camera|tracking|RealityView).*?(iOS)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/*.swift"
+                ],
+                "pathExclusions": [
+                    "**/Packages/**/*.swift"
+                ],
+                "contentPatterns": [
+                    "RealityViewCameraContent",
+                    "ARWorldTrackingConfiguration",
+                    "import ARKit",
+                    "import RealityKit",
+                    "AnchorEntity\\(.plane",
+                    "raycast\\(",
+                    "NSCameraUsageDescription"
+                ]
+            }
+        },
+        "realitykit-visionos-developer": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Build, debug, and optimize RealityKit scenes for visionOS — entity/component setup, rendering, animation, physics, audio, input, attachments, and custom systems",
+            "promptTriggers": {
+                "keywords": [
+                    "RealityKit visionOS",
+                    "visionOS 3D",
+                    "immersive experience",
+                    "ImmersiveSpace",
+                    "RealityView visionOS",
+                    "ViewAttachmentComponent",
+                    "attachments closure",
+                    "custom System",
+                    "EntityQuery",
+                    "QueryPredicate",
+                    "SystemDependency",
+                    "registerComponent",
+                    "registerSystem",
+                    "spatial audio",
+                    "visionOS entity",
+                    "visionOS physics",
+                    "visionOS animation",
+                    "visionOS input",
+                    "visionOS rendering",
+                    "volume content"
+                ],
+                "intentPatterns": [
+                    "(build|create|implement).*?(RealityKit|3D|immersive|spatial).*?(visionOS|Vision Pro)",
+                    "(setup|configure|create).*?(RealityView|entity|component|system|attachment).*?(visionOS)",
+                    "(debug|optimize|troubleshoot).*?(RealityKit|entity|scene|performance).*?(visionOS)",
+                    "(how to|best practice).*?(RealityKit|ECS|entity|system|component).*?(visionOS|Vision Pro)",
+                    "(custom|implement).*?(system|component|query).*?(RealityKit|ECS)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/*.swift"
+                ],
+                "pathExclusions": [
+                    "**/Packages/**/*.swift"
+                ],
+                "contentPatterns": [
+                    "import RealityKit",
+                    "ImmersiveSpace",
+                    "RealityView",
+                    "ViewAttachmentComponent",
+                    "registerComponent\\(",
+                    "registerSystem\\(",
+                    "EntityQuery",
+                    "QueryPredicate"
+                ]
+            }
+        },
+        "visionos-design-guidelines": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Apple Human Interface Guidelines for visionOS — spatial layout, eye/hand input, windows, volumes, immersive spaces, glass materials, ornaments, and accessibility",
+            "promptTriggers": {
+                "keywords": [
+                    "visionOS",
+                    "Vision Pro",
+                    "spatial computing",
+                    "spatial layout",
+                    "look and pinch",
+                    "eye tracking",
+                    "hand input",
+                    "indirect interaction",
+                    "60pt target",
+                    "glass material",
+                    "system glass",
+                    "ornament",
+                    "leading ornament",
+                    "bottom ornament",
+                    "Shared Space",
+                    "Full Space",
+                    "Full Immersion",
+                    "progressive immersion",
+                    "volume",
+                    "immersive space",
+                    "world anchor",
+                    "head-locked",
+                    "personal space",
+                    "hover feedback",
+                    "Reduce Motion visionOS",
+                    "spatial accessibility",
+                    "Switch Control visionOS",
+                    "head pointer"
+                ],
+                "intentPatterns": [
+                    "(design|build|create|layout).*?(visionOS|Vision Pro|spatial|immersive|3D UI)",
+                    "(follow|comply|check|review).*?(visionOS|spatial|HIG).*?(guidelines|design|rules)",
+                    "(how to|best practice).*?(visionOS|spatial|immersive|volume|window|ornament|glass)",
+                    "(place|position|layout|arrange).*?(window|volume|content|ornament).*?(visionOS|spatial|3D)",
+                    "(accessibility|input|interaction).*?(visionOS|Vision Pro|spatial|eye|hand|pinch|gaze)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/*.swift"
+                ],
+                "pathExclusions": [
+                    "**/*Tests.swift",
+                    "**/Tests/**/*.swift",
+                    "**/Packages/**/*.swift"
+                ],
+                "contentPatterns": [
+                    "ImmersiveSpace",
+                    "\\.ornament\\(",
+                    "\\.glassBackgroundEffect",
+                    "WindowGroup.*?volumetric",
+                    "RealityView",
+                    "accessibilityReduceMotion",
+                    "HoverEffectComponent"
+                ]
+            }
+        },
+        "swift-language": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Modern Swift language patterns and idioms for non-concurrency, non-SwiftUI code including if/switch expressions, typed throws, Codable, FormatStyle, opaque/existential types, and collection APIs",
+            "promptTriggers": {
+                "keywords": [
+                    "Codable",
+                    "Decodable",
+                    "Encodable",
+                    "CodingKeys",
+                    "JSONDecoder",
+                    "JSONEncoder",
+                    "decodeIfPresent",
+                    "typed throws",
+                    "throws(",
+                    "if expression",
+                    "switch expression",
+                    "result builder",
+                    "@resultBuilder",
+                    "property wrapper",
+                    "@propertyWrapper",
+                    "some Protocol",
+                    "any Protocol",
+                    "opaque type",
+                    "existential type",
+                    "some vs any",
+                    "guard let",
+                    "Never type",
+                    "RegexBuilder",
+                    "Regex builder",
+                    "FormatStyle",
+                    ".formatted()",
+                    "DateFormatter",
+                    "NumberFormatter",
+                    "MeasurementFormatter",
+                    "count(where:)",
+                    "contains(where:)",
+                    "compactMap",
+                    "flatMap",
+                    "reduce(into:)",
+                    "string interpolation",
+                    "replacing(",
+                    "Swift pattern",
+                    "Swift idiom",
+                    "modern Swift",
+                    "Swift 5.9",
+                    "Swift 6"
+                ],
+                "intentPatterns": [
+                    "(write|create|implement|use).*?(Codable|Decodable|JSON|decode|encode)",
+                    "(review|check|fix|improve).*?(Swift|Codable|pattern|idiom)",
+                    "(how to|best practice).*?(Codable|decode|encode|format|pattern|guard|throws)",
+                    "(use|prefer|replace).*?(some|any|opaque|existential|FormatStyle|DateFormatter|NumberFormatter)",
+                    "(modern|idiomatic|better way).*?(Swift|collection|string|format|decode)",
+                    "(migrate|convert|replace).*?(DateFormatter|NumberFormatter|JSONSerialization|Formatter)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/*.swift"
+                ],
+                "pathExclusions": [
+                    "**/*Tests.swift",
+                    "**/*Test.swift",
+                    "**/Tests/**/*.swift",
+                    "**/Packages/**/*.swift"
+                ],
+                "contentPatterns": [
+                    ": Codable",
+                    ": Decodable",
+                    ": Encodable",
+                    "CodingKeys",
+                    "JSONDecoder",
+                    "JSONEncoder",
+                    "DateFormatter\\(",
+                    "NumberFormatter\\(",
+                    "MeasurementFormatter\\(",
+                    "JSONSerialization",
+                    "@resultBuilder",
+                    "@propertyWrapper",
+                    "throws\\(",
+                    "any \\w+Protocol",
+                    "String\\(format:"
+                ]
+            }
+        }
+    },
+    "notes": {
+        "enforcement_types": {
+            "suggest": "Skill suggestion appears but doesn't block execution",
+            "block": "Requires skill to be used before proceeding (guardrail)",
+            "warn": "Shows warning but allows proceeding"
+        },
+        "priority_levels": {
+            "critical": "Highest - Always trigger when matched",
+            "high": "Important - Trigger for most matches",
+            "medium": "Moderate - Trigger for clear matches",
+            "low": "Optional - Trigger only for explicit matches"
+        },
+        "customization": {
+            "pathPatterns": "Adjust to match your project structure (blog-api, auth-service, etc.)",
+            "keywords": "Add domain-specific terms relevant to your project",
+            "intentPatterns": "Use regex for flexible user intent matching"
+        }
+    }
+}

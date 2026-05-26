@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "_README": "Reference wiring for this workflow. To ACTIVATE it, copy this file to .claude/settings.json. The UserPromptSubmit hook surfaces relevant skills on every prompt (needs Node + `npx tsx`); the chime hook plays a sound when Claude is waiting (macOS `afplay`). $CLAUDE_PROJECT_DIR is set by Claude Code to the repo root.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/.claude/hooks/skill-activation-prompt.sh\""
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/.claude/hooks/chime-on-input.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/.claude/hooks/chime-on-input.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/.claude/hooks/chime-on-input.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

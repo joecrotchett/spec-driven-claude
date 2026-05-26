@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Xcode
+xcuserdata/
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+
+# SPM
+.swiftpm/
+
+# Claude Code (machine-specific permissions)
+.claude/settings.local.json
+
+# Secrets
+.env
+*.key
+GoogleService-Info.plist
+
+# Development scratch space
+_development/
