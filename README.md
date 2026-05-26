@@ -134,6 +134,10 @@ Slash commands ([`.claude/commands/`](.claude/commands/)) run multi-step validat
 
 ---
 
+## License
+
+This repository is released under the [MIT License](LICENSE). That covers my own contributions (hooks, commands, agents, `skill-rules.json`, docs, `CLAUDE.md`). Third-party skills under `.claude/skills/` retain their own licenses in-tree — see Credits below.
+
 ## Credits
 
 The hooks, slash commands, FOAA agents, `skill-rules.json`, engineering docs, and `CLAUDE.md` conventions are my own. Several of the bundled **skills**, however, are authored by others and are included to demonstrate the activation system — full credit and copyright remain with their original authors. Each third-party skill retains its own `SKILL.md` / `LICENSE` in-tree (most are MIT-licensed). Notably:
